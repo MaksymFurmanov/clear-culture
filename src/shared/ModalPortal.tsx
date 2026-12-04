@@ -10,10 +10,7 @@ const createWrapper = (wrapperId: string) => {
   return wrapper;
 };
 
-export default function ModalPortal({
-                                      children,
-                                      wrapperId
-                                    }: {
+export default function ModalPortal({ children, wrapperId }: {
   children: ReactElement,
   wrapperId: string
 }) {
