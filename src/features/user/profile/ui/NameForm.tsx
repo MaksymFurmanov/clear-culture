@@ -33,8 +33,11 @@ export default function NameForm({ defaultValue }: {
         "Name changed successfully",
         `Your new username is ${data.name}`
       );
-    } catch (e: any) {
-      setError("name", e.message);
+    } catch (error: unknown) {
+      setError("name", {
+        type: "server",
+        message: error instanceof Error ? error.message : "Unable to update name"
+      });
     }
   };
 

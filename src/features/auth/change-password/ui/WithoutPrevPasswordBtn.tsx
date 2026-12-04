@@ -23,7 +23,7 @@ export default function WithoutPrevPasswordBtn() {
   return (
     <p className={"mt-2 text-gray-500 cursor-pointer"}
        onClick={emailHandler}>
-      Don't remember the password
+      Don&apos;t remember the password
     </p>
   );
 };

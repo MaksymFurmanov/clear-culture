@@ -5,6 +5,10 @@ import { NextResponse } from "next/server";
 const { auth } = NextAuth(authConfig);
 
 export default auth((req) => {
+  if (process.env.NODE_ENV !== "production") {
+    return NextResponse.next();
+  }
+
   if (!req.auth) {
     const loginUrl = new URL("/log-in", req.nextUrl.origin);
     loginUrl.searchParams.set("callbackUrl", req.nextUrl.pathname);

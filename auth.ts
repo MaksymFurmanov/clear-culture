@@ -65,19 +65,20 @@ export const {
   ],
 
   callbacks: {
+    async signIn({ user, account }) {
+      return !((account?.provider === "google" || account?.provider === "github") && !user.email);
+    },
     async jwt({ token, user, account }) {
-      if (user && account) {
-        const dbUser =
-          (await prisma.user.findUnique({
-            where: { email: user.email! }
-          })) ??
-          (await prisma.user.create({
-            data: {
-              email: user.email!,
-              name: user.name ?? "",
-              password: null
-            }
-          }));
+      if (user && account && user.email) {
+        const dbUser = await prisma.user.upsert({
+          where: { email: user.email },
+          update: { name: user.name ?? undefined },
+          create: {
+            email: user.email,
+            name: user.name ?? "",
+            password: null
+          }
+        });
 
         token.uid = dbUser.id;
         token.name = dbUser.name;

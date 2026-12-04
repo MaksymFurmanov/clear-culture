@@ -1,5 +1,5 @@
 import Image from "next/image";
-import ScalingUnderlineLink from "@/components/buttons/scaling-underline-link";
+import ScalingUnderlineLink from "@/src/shared/buttons/ScalingUnderlineBtn";
 
 export default function ShoppingLink() {
   return (

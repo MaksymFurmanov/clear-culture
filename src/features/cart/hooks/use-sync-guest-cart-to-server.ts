@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
+import type { Dispatch } from "react";
 import { serialize } from "@/src/lib/utils/superjson";
 import { createOrUpdateCartItems } from "@/src/lib/actions/cart-items";
 import { CartItemWithProduct } from "@/src/features/cart/cart.types";
+import type { CartAction } from "@/src/features/cart/cart.reducer";
 import { loadCart } from "@/src/features/cart/cart.service";
 
-export function useSyncGuestCartToServer(userId: string | undefined, dispatch: any) {
+export function useSyncGuestCartToServer(userId: string | undefined, dispatch: Dispatch<CartAction>) {
   useEffect(() => {
     if (userId) {
       (async () => {
@@ -22,5 +24,5 @@ export function useSyncGuestCartToServer(userId: string | undefined, dispatch: a
         }
       })();
     }
-  }, [userId]);
+  }, [dispatch, userId]);
 }

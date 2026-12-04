@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect } from "react";
+import type { Dispatch } from "react";
 import Decimal from "decimal.js";
 import { Cart } from "@prisma/client";
 import { CartItemWithProduct } from "@/src/features/cart/cart.types";
+import { CartAction } from "@/src/features/cart/cart.reducer";
 import { deserialize } from "@/src/lib/utils/superjson";
 import { getCartForClient } from "@/src/lib/actions/cart";
 
 export function useCartTotal(
   userId: string | undefined,
   items: CartItemWithProduct[],
-  dispatch: any
+  dispatch: Dispatch<CartAction>
 ) {
   useEffect(() => {
     if (!userId) {
@@ -38,5 +40,5 @@ export function useCartTotal(
         dispatch({ type: "SET_LOADING_TOTAL", payload: false });
       }
     })();
-  }, [items]);
+  }, [dispatch, items, userId]);
 }

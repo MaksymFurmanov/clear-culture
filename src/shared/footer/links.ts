@@ -1,4 +1,4 @@
-import { FooterTextLink } from "@/shared/footer/footer.types";
+import { FooterTextLink } from "@/src/shared/footer/footer.types";
 
 const links: FooterTextLink[] = [
   {

@@ -49,6 +49,7 @@ export default function SidebarMenu({ toggleSidebar }: {
                 <Link key={index}
                       className={"flex justify-start items-center gap-4 rounded px-4 py-2 my-3 hover:bg-gray-200"}
                       href={link.href}
+                      onClick={handleClose}
                 >
                   <Image src={link.src}
                          alt={""}

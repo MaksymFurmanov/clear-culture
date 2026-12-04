@@ -1,7 +1,7 @@
 import { FieldErrors, UseFormRegister, UseFormSetValue, UseFormWatch } from "react-hook-form";
 import { ChangeEvent } from "react";
-import FormError from "@/components/form-error";
-import { CardFormData } from "@/containers/order-pages/payment/form";
+import FormError from "@/src/shared/FormError";
+import type { CardFormData } from "./Form";
 
 export const CardInputs = ({ register, errors, watch, setValue }: {
   register: UseFormRegister<CardFormData>;
@@ -12,7 +12,7 @@ export const CardInputs = ({ register, errors, watch, setValue }: {
   const errorColor = "#ffc7c7";
 
   const handleCardNumberChange = (e: ChangeEvent<HTMLInputElement>) => {
-    let value = e.target.value.replace(/\D/g, "").slice(0, 16);
+    const value = e.target.value.replace(/\D/g, "").slice(0, 16);
     const formatted = value.replace(/(.{4})/g, "$1 ").trim();
     setValue("number", formatted);
   };

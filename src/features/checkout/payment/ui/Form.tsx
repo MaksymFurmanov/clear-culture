@@ -1,15 +1,15 @@
 "use client";
 
-import Receipt from "@/components/receipt";
+import Receipt from "@/src/shared/Receipt";
 import { useRouter } from "next/navigation";
-import { useCart } from "@/app/providers/cart-provider";
-import { createOrder } from "@/lib/actions/order";
+import { useCart } from "@/src/app/providers/cart-provider";
+import { createOrder } from "@/src/lib/actions/order";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { cardSchema } from "@/lib/validators/card";
+import { cardSchema } from "@/src/features/checkout/payment/payment.schema";
 import { z } from "zod";
-import { CardInputs } from "@/containers/order-pages/payment/card-inputs";
-import AddressCard from "@/containers/address/address-card";
+import { CardInputs } from "@/src/features/checkout/payment/ui/CardInputs";
+import AddressCard from "@/src/features/user/address/ui/AddressCard";
 import { Address } from "@prisma/client";
 
 export type CardFormData = z.infer<typeof cardSchema>;

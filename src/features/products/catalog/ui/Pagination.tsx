@@ -9,6 +9,8 @@ export default async function Pagination({ page }: {
   const groupsNum = await getProductGroupsCount();
   const pageAmount = Math.ceil(groupsNum / 6);
 
+  console.log("groupsNum: ", groupsNum, "page: ", page);
+
   if (page > pageAmount || page < 1)
     throw new PageNotFoundError("Page in catalog not found");
 

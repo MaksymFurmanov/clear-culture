@@ -8,7 +8,7 @@ export type CartState = {
   lastItemAddedAt: number
 };
 
-type CartAction =
+export type CartAction =
   | { type: "SET_ITEMS", payload: CartItemWithProduct[] }
   | { type: "UPDATE_ITEM", productId: string; quantity: number }
   | { type: "ADD_ITEM", item: CartItemWithProduct }
