@@ -12,7 +12,8 @@ export default async function ProductPage(props: { params: Promise<{ id: string 
   const productId = params.id;
   if (!productId) throw new PageNotFoundError("");
 
-  const product = products.find(product => product.id === productId);
+  const product = products.find(product =>
+    product.id === productId);
   if (!product) throw new Error("Product does not exist");
 
   let descriptionMDX: MDXRemoteSerializeResult | undefined = undefined;

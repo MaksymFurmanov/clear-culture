@@ -8,7 +8,7 @@ export default function MDXImage({
                                    width,
                                    height,
                                    style,
-                                   className,
+                                   className
                                  }: {
   style?: React.CSSProperties,
   className?: string,

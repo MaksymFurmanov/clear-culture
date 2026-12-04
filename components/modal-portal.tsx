@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { ReactElement, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -10,10 +10,7 @@ const createWrapper = (wrapperId: string) => {
   return wrapper;
 };
 
-export default function ModalPortal({
-                                      children,
-                                      wrapperId
-                                    }: {
+export default function ModalPortal({ children, wrapperId }: {
   children: ReactElement,
   wrapperId: string
 }) {
